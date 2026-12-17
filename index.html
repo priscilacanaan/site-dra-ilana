@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-type="service">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="service">
+<meta name="site-kind" content="other">
+<title>Dra. Ilana Barcessat · Hematologista</title>
+<meta name="claude:search" content="Site institucional de uma hematologista, com hero em 3D em tempo real mostrando tubos de coleta, coleta de sangue, centrifugação e análise. Fundo marfim, vermelho-sangue e tipografia serifada editorial. Seções sobre o que trata, exames, a médica, primeira consulta e agendamento.">
+<meta name="description" content="Dra. Ilana Barcessat, hematologista. Consultas para anemias, alterações no hemograma, trombose, coagulação e acompanhamento de doenças do sangue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#F6F1EA;
+    --paper:#FBF8F4;
+    --ink:#1D1A1E;
+    --ink-2:#4A4349;
+    --ink-3:#6E6469;
+    --blood:#8E1B2B;
+    --blood-deep:#5E0F1B;
+    --blood-soft:#F1E0DF;
+    --plasma:#E2B04A;
+    --line:rgba(29,26,30,.12);
+    --serif:"Newsreader", Georgia, serif;
+    --sans:"Manrope", system-ui, sans-serif;
+    --edge:clamp(20px, 5vw, 72px);
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  ::selection{background:var(--blood);color:#fff}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--blood);outline-offset:3px;border-radius:4px}
+  img,video{display:block;max-width:100%}
+  .wrap{padding-inline:var(--edge);max-width:1440px;margin-inline:auto}
+
+  /* ---------- header ---------- */
+  .top{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .5s var(--ease),box-shadow .5s var(--ease)}
+  .top.scrolled{background:rgba(246,241,234,.86);backdrop-filter:saturate(1.2) blur(14px);-webkit-backdrop-filter:saturate(1.2) blur(14px);box-shadow:0 1px 0 var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand svg{width:26px;height:26px}
+  .brand b{font:500 19px/1 var(--serif);letter-spacing:-.01em}
+  .brand span{display:block;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-top:5px}
+  nav ul{display:flex;gap:34px;list-style:none;align-items:center}
+  nav a{text-decoration:none;font-size:15px;font-weight:500;color:var(--ink-2);background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease),color .3s}
+  nav a:hover{color:var(--ink);background-size:100% 1px}
+  .btn{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--sans);text-decoration:none;padding:15px 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .25s var(--ease),background .3s,color .3s,box-shadow .3s}
+  .btn svg{width:17px;height:17px;transition:transform .35s var(--ease)}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:hover svg{transform:translateX(3px)}
+  .btn:active{transform:translateY(0) scale(.98)}
+  .btn-primary{background:var(--blood);color:#fff;box-shadow:0 8px 24px -10px rgba(142,27,43,.6)}
+  .btn-primary:hover{background:var(--blood-deep);box-shadow:0 14px 30px -12px rgba(94,15,27,.7)}
+  .btn-ghost{border-color:rgba(29,26,30,.22);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--ink);background:rgba(29,26,30,.04)}
+  nav .btn{padding:12px 18px;font-size:14px;background-image:none}
+  nav .btn:hover{color:#fff;background-size:auto}
+  .menu-toggle{display:none}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100svh;overflow:hidden;background:
+      radial-gradient(1200px 700px at 72% 46%, #FFFFFF 0%, rgba(255,255,255,0) 60%),
+      var(--ivory)}
+  #scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hero-copy{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:96px;padding-bottom:140px;pointer-events:none}
+  .hero-copy > *{pointer-events:auto}
+  .hero h1{font:300 clamp(48px,7.4vw,104px)/.94 var(--serif);letter-spacing:-.035em;max-width:9.5ch;text-wrap:balance}
+  .hero h1 em{font-style:italic;color:var(--blood)}
+  .hero .role{font:500 clamp(18px,1.6vw,22px)/1.35 var(--serif);color:var(--ink-2);margin-top:26px;max-width:32ch}
+  .hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+  [data-enter]{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease)}
+  .ready [data-enter]{opacity:1;transform:none;filter:none}
+  .ready [data-enter="2"]{transition-delay:.12s}
+  .ready [data-enter="3"]{transition-delay:.24s}
+  .ready [data-enter="4"]{transition-delay:.6s}
+
+  .stages{position:absolute;z-index:3;left:var(--edge);right:var(--edge);bottom:38px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:620px}
+  .stage{font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);transition:color .5s}
+  .stage i{display:block;height:2px;background:rgba(29,26,30,.12);margin-top:12px;border-radius:2px;overflow:hidden}
+  .stage i::after{content:"";display:block;height:100%;width:var(--p,0%);background:var(--blood)}
+  .stage.on{color:var(--ink)}
+  .stage small{display:block;font:400 14px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink-3);margin-top:10px}
+
+  /* ---------- sections ---------- */
+  section{position:relative}
+  .sec{padding-block:clamp(96px,13vw,180px)}
+  h2{font:300 clamp(38px,4.8vw,68px)/1.02 var(--serif);letter-spacing:-.03em;text-wrap:balance;max-width:16ch}
+  h2 em{font-style:italic;color:var(--blood)}
+  .lede{font-size:19px;color:var(--ink-2);max-width:56ch;margin-top:24px}
+
+  .care{background:var(--paper)}
+  .care-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,7vw,120px);align-items:start}
+  .care-head{position:sticky;top:130px}
+  .conditions{list-style:none;border-top:1px solid var(--line)}
+  .conditions li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;padding:30px 0;border-bottom:1px solid var(--line);transition:padding .4s var(--ease)}
+  .conditions li:hover{padding-left:10px}
+  .conditions h3{font:400 26px/1.15 var(--serif);letter-spacing:-.015em}
+  .conditions p{color:var(--ink-2);font-size:16px}
+
+  .lab{background:#120E10;color:#F3ECE6;overflow:hidden}
+  .lab-media{position:absolute;inset:0}
+  .lab-media video,.lab-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.6s var(--ease)}
+  .lab:hover .lab-media video{transform:scale(1.02)}
+  .lab-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,14,16,.92) 0%,rgba(18,14,16,.72) 38%,rgba(18,14,16,.08) 75%)}
+  .lab .wrap{position:relative;min-height:min(100svh,920px);display:flex;flex-direction:column;justify-content:center;padding-block:120px}
+  .lab h2 em{color:#F0A6A6}
+  .lab .lede{color:#D7CBC4}
+  .reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;max-width:760px;margin-top:56px;border-top:1px solid rgba(243,236,230,.2);padding-top:28px}
+  .reads b{display:block;font:400 22px/1.2 var(--serif)}
+  .reads span{display:block;color:#C9BBB3;font-size:15px;margin-top:8px}
+
+  .doctor-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center}
+  .doctor-photo{aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M13 2.5C13 2.5 5 11.2 5 16.4a8 8 0 0 0 16 0C21 11.2 13 2.5 13 2.5Z' fill='%23FBEFEA' fill-opacity='.9'/%3E%3C/svg%3E") center/38% no-repeat,radial-gradient(120% 90% at 30% 20%,#B3283B,#5E0F1B);box-shadow:0 30px 60px -30px rgba(60,30,30,.35)}
+  .doctor-photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+  .doctor-photo:hover img{transform:scale(1.03)}
+  .doctor blockquote{font:300 italic clamp(26px,2.6vw,36px)/1.25 var(--serif);letter-spacing:-.015em;color:var(--ink);margin-top:36px;max-width:24ch;text-wrap:balance}
+  .doctor .body p{color:var(--ink-2);max-width:52ch;margin-top:20px}
+
+  .first{background:var(--paper)}
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:72px;counter-reset:s}
+  .steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:26px}
+  .steps li::before{content:counter(s);display:block;font:300 64px/1 var(--serif);color:var(--blood);letter-spacing:-.04em}
+  .steps h3{font:500 22px/1.25 var(--serif);margin-top:22px}
+  .steps p{color:var(--ink-2);font-size:16px;margin-top:10px;max-width:36ch}
+
+  .book{background:var(--blood);color:#FBEFEA}
+  .book .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,6vw,96px);align-items:end}
+  .book h2{color:#fff;max-width:14ch}
+  .book h2 em{color:#F6C9C3}
+  .book .lede{color:#F2D3CE}
+  .contact{list-style:none;border-top:1px solid rgba(255,255,255,.28)}
+  .contact li{display:flex;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.28);font-size:16px}
+  .contact li span:first-child{color:#F2D3CE}
+  .contact a{text-decoration:none;font-weight:600;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease)}
+  .contact a:hover{background-size:100% 1px}
+  .book .btn-light{background:#fff;color:var(--blood-deep);margin-top:34px}
+  .book .btn-light:hover{background:#FBEFEA}
+
+  footer{background:var(--ink);color:#BFB4AF;font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-block:36px}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width: 960px){
+    nav ul li:not(:last-child){display:none}
+    .care-grid,.doctor-grid,.book .wrap{grid-template-columns:1fr}
+    .care-head{position:static}
+    .conditions li{grid-template-columns:1fr;gap:8px}
+    .steps{grid-template-columns:1fr}
+    .reads{grid-template-columns:1fr}
+    .lab-media::after{background:linear-gradient(180deg,rgba(18,14,16,.55) 0%,rgba(18,14,16,.9) 60%)}
+  }
+  @media (max-width: 720px){
+    .hero-copy{justify-content:flex-end;padding-bottom:170px}
+    .hero{background:radial-gradient(500px 420px at 50% 30%,#fff 0%,rgba(255,255,255,0) 70%),var(--ivory)}
+    .hero-copy::before{content:"";position:absolute;inset:auto calc(-1*var(--edge)) 0;height:70%;background:linear-gradient(180deg,rgba(246,241,234,0),var(--ivory) 45%);z-index:-1}
+    .stages{gap:12px}
+    .stage small{display:none}
+    .brand span{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+    [data-enter],.reveal{opacity:1;transform:none;filter:none}
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Dra. Ilana Barcessat, início">
+      <svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M13 2.5C13 2.5 5 11.2 5 16.4a8 8 0 0 0 16 0C21 11.2 13 2.5 13 2.5Z" fill="#8E1B2B"/><path d="M9.6 16.8a3.6 3.6 0 0 0 3.4 3.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <div><b>Ilana Barcessat</b><span>Hematologia</span></div>
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#cuidado">O que trato</a></li>
+        <li><a href="#exames">Exames</a></li>
+        <li><a href="#medica">A médica</a></li>
+        <li><a href="#consulta">Primeira consulta</a></li>
+        <li><a class="btn btn-primary" href="#agendar">Agendar</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio" aria-label="Apresentação">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="wrap hero-copy">
+      <h1 data-enter="1">Dra. Ilana <em>Barcessat</em></h1>
+      <p class="role" data-enter="2">Hematologista. Do primeiro exame ao acompanhamento, cada resultado lido com calma e explicado com clareza.</p>
+      <div class="actions" data-enter="3">
+        <a class="btn btn-primary" href="#agendar">Agendar consulta
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4.5L15.5 10 11 14.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-ghost" href="#exames">Como leio seus exames</a>
+      </div>
+    </div>
+    <div class="stages" data-enter="4" aria-hidden="true">
+      <div class="stage" data-stage="0">Coleta<i></i><small>A amostra chega ao tubo</small></div>
+      <div class="stage" data-stage="1">Separação<i></i><small>Plasma e células se dividem</small></div>
+      <div class="stage" data-stage="2">Análise<i></i><small>Cada componente é lido</small></div>
+    </div>
+  </section>
+
+  <section class="sec care" id="cuidado">
+    <div class="wrap care-grid">
+      <div class="care-head reveal">
+        <h2>Quando o sangue <em>pede atenção</em></h2>
+        <p class="lede">Muitas pessoas chegam à hematologista por um número fora da faixa no hemograma. Outras, por cansaço que não passa, manchas roxas ou um histórico de trombose na família. Este é o cuidado que ofereço.</p>
+      </div>
+      <ul class="conditions">
+        <li class="reveal"><h3>Anemias</h3><p>Investigação da causa, seja falta de ferro, de vitaminas ou origem hereditária, e tratamento acompanhado de perto.</p></li>
+        <li class="reveal"><h3>Alterações no hemograma</h3><p>Plaquetas, leucócitos ou hemoglobina fora do esperado, explicados em contexto e sem alarme desnecessário.</p></li>
+        <li class="reveal"><h3>Trombose e trombofilias</h3><p>Avaliação de risco, investigação familiar e condução da anticoagulação com segurança.</p></li>
+        <li class="reveal"><h3>Sangramentos e coagulação</h3><p>Hematomas fáceis, sangramentos prolongados e preparo para cirurgias ou procedimentos.</p></li>
+        <li class="reveal"><h3>Ferritina e excesso de ferro</h3><p>Diferenciar inflamação de sobrecarga real e decidir com você o melhor caminho.</p></li>
+        <li class="reveal"><h3>Hematologia na gestação</h3><p>Anemia, plaquetas e trombofilias antes, durante e depois da gravidez.</p></li>
+        <li class="reveal"><h3>Doenças onco-hematológicas</h3><p>Leucemias, linfomas e mieloma: diagnóstico, orientação e acompanhamento ao longo do tratamento.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="lab" id="exames" aria-label="Exames">
+    <div class="lab-media">
+      <video src="https://d8j0ntlcm91z4.cloudfront.net/user_3FU0TXUPUAFlwSle08KhS9auWcW/hf_20261217_195805_cfa90ce9-6a0a-49a6-b5b3-147867c7b6d8.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    </div>
+    <div class="wrap">
+      <h2 class="reveal">Do tubo <em>ao diagnóstico</em></h2>
+      <p class="lede reveal">Um exame isolado conta só parte da história. Leio cada resultado junto com seus sintomas, seu histórico e os exames anteriores, para que o número vire uma resposta.</p>
+      <div class="reads reveal">
+        <div><b>Hemograma</b><span>Glóbulos vermelhos, brancos e plaquetas</span></div>
+        <div><b>Ferro e vitaminas</b><span>Ferritina, B12, ácido fólico</span></div>
+        <div><b>Coagulação</b><span>Tempo de sangramento e fatores</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec doctor" id="medica">
+    <div class="wrap doctor-grid">
+      <div class="doctor-photo reveal">
+        <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3FU0TXUPUAFlwSle08KhS9auWcW/hf_20261217_195807_db1467d4-24a0-4e87-a391-f22a6f670282.93ac27177684ed29b7b5bbb307a0e388eda069b473ef90151469360290d08d50.png" alt="Consultório com mesa de madeira, microscópio e tubos de coleta sob luz natural" loading="lazy" onerror="this.remove()">
+      </div>
+      <div class="body reveal">
+        <h2>Ciência com <em>escuta</em></h2>
+        <blockquote>“Por trás de cada exame existe uma pessoa com perguntas. Meu trabalho começa por elas.”</blockquote>
+        <p>A Dra. Ilana Barcessat é médica hematologista. Na consulta, ela revisa seus exames com você, explica o que cada valor significa e constrói um plano que cabe na sua rotina.</p>
+        <p>Formação, registro profissional e locais de atendimento ficam aqui assim que confirmados.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec first" id="consulta">
+    <div class="wrap">
+      <h2 class="reveal">Sua primeira <em>consulta</em></h2>
+      <ol class="steps">
+        <li class="reveal"><h3>Traga seus exames</h3><p>Hemogramas antigos e recentes, receitas e laudos. Comparar resultados ao longo do tempo muda a leitura.</p></li>
+        <li class="reveal"><h3>Conversa e exame clínico</h3><p>Seus sintomas, histórico pessoal e familiar, medicamentos em uso. Tempo para perguntar tudo.</p></li>
+        <li class="reveal"><h3>Plano claro</h3><p>Você sai sabendo o que investigar, o que tratar e quando voltar, por escrito.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec book" id="agendar">
+    <div class="wrap">
+      <div class="reveal">
+        <h2>Vamos olhar seus exames <em>juntas</em></h2>
+        <p class="lede">Agende pelo WhatsApp ou por e-mail. Se já tem exames em mãos, envie junto para agilizar a primeira conversa.</p>
+        <a class="btn btn-light" href="mailto:contato@ilanabarcessat.example">Agendar consulta
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4.5L15.5 10 11 14.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <ul class="contact reveal">
+        <li><span>E-mail</span><a href="mailto:contato@ilanabarcessat.example">contato@ilanabarcessat.example</a></li>
+        <li><span>WhatsApp</span><span>a confirmar</span></li>
+        <li><span>Consultório</span><span>endereço a confirmar</span></li>
+        <li><span>Atendimento</span><span>particular e convênios a confirmar</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Dra. Ilana Barcessat · Hematologista · CRM e RQE a confirmar</span>
+    <span>Este site tem caráter informativo e não substitui a consulta médica.</span>
+  </div>
+</footer>
+
+<script>
+  // header + entrance + reveals (independent of WebGL)
+  const hdr = document.getElementById('top');
+  addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 30), {passive:true});
+  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready')));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.15, rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.reveal').forEach((el,i) => { el.style.transitionDelay = (i%4)*70 + 'ms'; io.observe(el); });
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const canvas = document.getElementById('scene');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, powerPreference:'high-performance', preserveDrawingBuffer:true });
+} catch (e) { canvas.remove(); throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+camera.position.set(0, 2.2, 11);
+
+const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(4, 8, 6); scene.add(key);
+const rim = new THREE.DirectionalLight(0xffd9d4, 1.2); rim.position.set(-6, 3, -4); scene.add(rim);
+scene.add(new THREE.AmbientLight(0xffffff, .25));
+
+const world = new THREE.Group(); scene.add(world);
+const rig = new THREE.Group(); world.add(rig);
+
+/* ---------- materials ---------- */
+const glassMat = new THREE.MeshPhysicalMaterial({ color:0xffffff, metalness:0, roughness:.04, transmission:1, thickness:.06, ior:1.5, transparent:true, opacity:1, side:THREE.DoubleSide, envMapIntensity:1.4, clearcoat:1, clearcoatRoughness:.03 });
+const bloodMat = new THREE.MeshPhysicalMaterial({ color:0x7A0F1E, roughness:.18, clearcoat:1, clearcoatRoughness:.08, sheen:.4, sheenColor:new THREE.Color(0xff6b6b) });
+const plasmaMat = new THREE.MeshPhysicalMaterial({ color:0xE8B64E, roughness:.12, transmission:.55, thickness:.4, transparent:true, opacity:.95, clearcoat:1 });
+const buffyMat = new THREE.MeshStandardMaterial({ color:0xF4EEE6, roughness:.6 });
+const rackMat = new THREE.MeshPhysicalMaterial({ color:0xFFFFFF, roughness:.35, clearcoat:.6, clearcoatRoughness:.2 });
+const holeMat = new THREE.MeshStandardMaterial({ color:0xD9D1C9, roughness:.9 });
+const capColors = [0xC9332F, 0x7B5EA7, 0x6FA8D6, 0x8C9196, 0xE0B23B];
+
+/* barcode label texture */
+function labelTexture(seed){
+  const c = document.createElement('canvas'); c.width = 256; c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = '#FBFAF7'; g.fillRect(0,0,256,512);
+  g.fillStyle = '#1D1A1E';
+  let x = 30, r = seed * 9301 + 49297;
+  const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+  while (x < 226){ const w = 2 + Math.floor(rnd()*5); g.fillRect(x, 300, w, 150); x += w + 2 + Math.floor(rnd()*5); }
+  g.fillStyle = '#8E1B2B'; g.fillRect(30, 60, 196, 14);
+  g.fillStyle = '#B7AEA8'; for (let i=0;i<4;i++) g.fillRect(30, 110 + i*34, 120 + rnd()*70, 9);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+
+/* ---------- tube ---------- */
+const R = .3, H = 2.6, RL = R - .035, LIQ_MAX = H - R - .55;
+function makeTube(i){
+  const g = new THREE.Group();
+  const pts = [];
+  for (let k=0;k<=12;k++){ const a = k/12*Math.PI/2; pts.push(new THREE.Vector2(Math.sin(a)*R+0.0001, R - Math.cos(a)*R)); }
+  pts.push(new THREE.Vector2(R, H), new THREE.Vector2(R+.02, H));
+  const glass = new THREE.Mesh(new THREE.LatheGeometry(pts, 48), glassMat); glass.renderOrder = 3; g.add(glass);
+
+  const liquid = new THREE.Group(); g.add(liquid);
+  const bottom = new THREE.Mesh(new THREE.SphereGeometry(RL, 32, 12, 0, Math.PI*2, Math.PI/2, Math.PI/2), bloodMat);
+  bottom.position.y = R; liquid.add(bottom);
+  const cylGeo = new THREE.CylinderGeometry(RL, RL, 1, 40, 1, false); cylGeo.translate(0, .5, 0);
+  const red = new THREE.Mesh(cylGeo, bloodMat); red.position.y = R; liquid.add(red);
+  const buffy = new THREE.Mesh(new THREE.CylinderGeometry(RL, RL, .035, 40), buffyMat); liquid.add(buffy);
+  const plasma = new THREE.Mesh(cylGeo, plasmaMat); liquid.add(plasma);
+
+  const cap = new THREE.Group(); cap.position.y = H - .38; g.add(cap);
+  const capBody = new THREE.Mesh(new THREE.CylinderGeometry(R+.06, R+.055, .62, 48), new THREE.MeshPhysicalMaterial({ color:capColors[i%capColors.length], roughness:.42, clearcoat:.5 }));
+  capBody.position.y = .31; cap.add(capBody);
+  const capTop = new THREE.Mesh(new THREE.CylinderGeometry(R-.02, R+.06, .1, 48), capBody.material); capTop.position.y = .67; cap.add(capTop);
+  for (let k=0;k<3;k++){ const ring = new THREE.Mesh(new THREE.TorusGeometry(R+.062, .012, 8, 48), capBody.material); ring.rotation.x = Math.PI/2; ring.position.y = .12 + k*.16; cap.add(ring); }
+
+  const label = new THREE.Mesh(new THREE.CylinderGeometry(R+.004, R+.004, 1.15, 48, 1, true, -Math.PI*.42, Math.PI*.84), new THREE.MeshStandardMaterial({ map:labelTexture(i+1), roughness:.75, side:THREE.FrontSide }));
+  label.position.y = 1.35; label.rotation.y = Math.PI*.78; g.add(label);
+
+  const state = { fill:0, sep:0 };
+  g.userData = { state, red, plasma, buffy, bottom, liquid };
+  return g;
+}
+function applyLiquid(t){
+  const { state, red, plasma, buffy, bottom, liquid } = t.userData;
+  const f = THREE.MathUtils.clamp(state.fill, 0, 1);
+  liquid.visible = f > .002;
+  const h = f * LIQ_MAX;
+  const plasmaH = h * .46 * state.sep;
+  const redH = Math.max(h - plasmaH, .0001);
+  red.scale.y = redH;
+  bottom.scale.setScalar(Math.min(1, f*8 + .001));
+  buffy.visible = state.sep > .35;
+  buffy.position.y = R + redH;
+  buffy.scale.y = state.sep;
+  plasma.visible = plasmaH > .001;
+  plasma.position.y = R + redH + .035*state.sep;
+  plasma.scale.y = Math.max(plasmaH - .035*state.sep, .0001);
+}
+
+/* ---------- rack ---------- */
+const N = 5, GAP = .95;
+const rack = new THREE.Mesh(new RoundedBoxGeometry(N*GAP + .45, .62, 1.1, 5, .12), rackMat);
+rack.position.set(0, .62, 0); rig.add(rack);
+const base = new THREE.Mesh(new RoundedBoxGeometry(N*GAP + .7, .12, 1.4, 4, .05), rackMat);
+base.position.set(0, .06, 0); rig.add(base);
+const tubes = [];
+for (let i=0;i<N;i++){
+  const x = (i - (N-1)/2) * GAP;
+  const hole = new THREE.Mesh(new THREE.CircleGeometry(R+.05, 40), holeMat); hole.rotation.x = -Math.PI/2; hole.position.set(x, .935, 0); rig.add(hole);
+  const t = makeTube(i); t.position.set(x, .2, 0); t.rotation.y = -.35 + i*.07;
+  t.userData.home = t.position.clone(); t.userData.homeRot = t.rotation.y;
+  rig.add(t); tubes.push(t);
+}
+tubes[0].userData.state.fill = .78; tubes[0].userData.state.sep = 1;
+tubes[1].userData.state.fill = .7;  tubes[1].userData.state.sep = 1;
+tubes[4].userData.state.fill = .74; tubes[4].userData.state.sep = 0;
+
+/* ---------- collection holder + line ---------- */
+const holder = new THREE.Group(); rig.add(holder);
+const holderBody = new THREE.Mesh(new THREE.CylinderGeometry(R+.13, R+.15, 1.05, 48, 1, true), new THREE.MeshPhysicalMaterial({ color:0xF4F2EE, roughness:.25, transmission:.6, thickness:.2, transparent:true, opacity:.9, side:THREE.DoubleSide }));
+holderBody.position.y = .52; holder.add(holderBody);
+const flange = new THREE.Mesh(new THREE.TorusGeometry(R+.2, .045, 12, 48), holderBody.material); flange.rotation.x = Math.PI/2; holder.add(flange);
+const holderTop = new THREE.Mesh(new THREE.CylinderGeometry(.16, R+.13, .22, 40), new THREE.MeshPhysicalMaterial({ color:0xFFFFFF, roughness:.3, clearcoat:.5 }));
+holderTop.position.y = 1.15; holder.add(holderTop);
+const hub = new THREE.Mesh(new THREE.CylinderGeometry(.06, .09, .3, 24), new THREE.MeshStandardMaterial({ color:0xB8BEC4, metalness:.9, roughness:.25 }));
+hub.position.y = 1.38; holder.add(hub);
+
+const lineCurve = new THREE.CatmullRomCurve3([
+  new THREE.Vector3(0, 1.5, 0), new THREE.Vector3(0, 2.4, 0), new THREE.Vector3(.5, 3.4, -.5),
+  new THREE.Vector3(1.6, 4.3, -1.2), new THREE.Vector3(3.2, 5.2, -2.2), new THREE.Vector3(5, 6.4, -3.4)
+]);
+const lineMat = new THREE.MeshPhysicalMaterial({ color:0xF1E6E2, roughness:.2, transmission:.5, thickness:.1, transparent:true, opacity:.85 });
+const line = new THREE.Mesh(new THREE.TubeGeometry(lineCurve, 120, .05, 12, false), lineMat);
+holder.add(line);
+const drops = [];
+const dropGeo = new THREE.SphereGeometry(.042, 12, 10);
+for (let i=0;i<14;i++){ const d = new THREE.Mesh(dropGeo, bloodMat); d.visible = false; holder.add(d); drops.push(d); }
+
+/* ---------- centrifuge halo + scanner ---------- */
+const halo = new THREE.Mesh(new THREE.TorusGeometry(1.15, .012, 8, 128), new THREE.MeshBasicMaterial({ color:0x8E1B2B, transparent:true, opacity:0 }));
+halo.rotation.x = Math.PI/2; rig.add(halo);
+const halo2 = new THREE.Mesh(new THREE.TorusGeometry(1.35, .006, 8, 128), new THREE.MeshBasicMaterial({ color:0x8E1B2B, transparent:true, opacity:0 }));
+halo2.rotation.x = Math.PI/2; rig.add(halo2);
+
+const scanner = new THREE.Group(); rig.add(scanner);
+const scanRing = new THREE.Mesh(new THREE.TorusGeometry(.56, .022, 12, 96), new THREE.MeshPhysicalMaterial({ color:0xffffff, emissive:0xff3b4a, emissiveIntensity:.0, roughness:.2, metalness:.3 }));
+scanRing.rotation.x = Math.PI/2; scanner.add(scanRing);
+const scanDisc = new THREE.Mesh(new THREE.RingGeometry(R+.02, .54, 64), new THREE.MeshBasicMaterial({ color:0xff4d5a, transparent:true, opacity:0, side:THREE.DoubleSide, blending:THREE.AdditiveBlending, depthWrite:false }));
+scanDisc.rotation.x = -Math.PI/2; scanner.add(scanDisc);
+const scanLight = new THREE.PointLight(0xff3344, 0, 3, 2); scanner.add(scanLight);
+scanner.visible = false;
+
+/* ---------- red blood cells ---------- */
+function rbcGeometry(){
+  const Rc = .26, pts = [], n = 24;
+  const thick = r => { const q = (r/Rc)**2; return Math.sqrt(Math.max(0,1-q)) * (.24 + 2.0*q - 1.12*q*q) * Rc * .5 + .004; };
+  for (let k=0;k<=n;k++){ const r = Rc*k/n*.999; pts.push(new THREE.Vector2(r, -thick(r))); }
+  for (let k=n;k>=0;k--){ const r = Rc*k/n*.999; pts.push(new THREE.Vector2(r, thick(r))); }
+  const g = new THREE.LatheGeometry(pts, 40); g.computeVertexNormals(); return g;
+}
+const CELLS = innerWidth < 720 ? 22 : 40;
+const cellMat = new THREE.MeshPhysicalMaterial({ color:0xA4162A, roughness:.32, clearcoat:.8, clearcoatRoughness:.2, sheen:.6, sheenRoughness:.4, sheenColor:new THREE.Color(0xff8a8a) });
+const cells = new THREE.InstancedMesh(rbcGeometry(), cellMat, CELLS);
+world.add(cells);
+const cellData = [];
+let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+for (let i=0;i<CELLS;i++){
+  const far = rnd() < .55;
+  cellData.push({
+    p:new THREE.Vector3(far ? -5 + rnd()*13 : 3.6 + rnd()*3.2, rnd()*8 - 2, far ? -3.5 - rnd()*6 : -1.6 + rnd()*2.4),
+    r:new THREE.Euler(rnd()*6, rnd()*6, rnd()*6), w:new THREE.Vector3((rnd()-.5)*.5, (rnd()-.5)*.5, (rnd()-.5)*.5),
+    v:.08 + rnd()*.18, s:.55 + rnd()*.75, ph:rnd()*6.28
+  });
+}
+const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), sv = new THREE.Vector3();
+function updateCells(dt, t){
+  for (let i=0;i<CELLS;i++){
+    const c = cellData[i];
+    c.p.y += c.v*dt; c.p.x += Math.sin(t*.3 + c.ph)*.06*dt;
+    if (c.p.y > 6.2) c.p.y = -2;
+    c.r.x += c.w.x*dt; c.r.y += c.w.y*dt; c.r.z += c.w.z*dt;
+    // keep cells out of the rack's immediate front
+    const px = c.p.x - world.position.x*0;
+    q4.setFromEuler(c.r); sv.setScalar(c.s);
+    m4.compose(c.p, q4, sv); cells.setMatrixAt(i, m4);
+  }
+  cells.instanceMatrix.needsUpdate = true;
+}
+
+/* ---------- timeline ---------- */
+const LOOP = 15;
+const ease = x => x<.5 ? 4*x*x*x : 1 - Math.pow(-2*x+2,3)/2;
+const outExpo = x => x>=1 ? 1 : 1 - Math.pow(2, -10*x);
+const seg = (t, a, b) => THREE.MathUtils.clamp((t-a)/(b-a), 0, 1);
+const order = [2, 3, 1, 4, 0];
+let cycle = 0, lastLocal = 0;
+const ANALYSIS = new THREE.Vector3(1.0, .75, 1.75);
+const stageEls = [...document.querySelectorAll('.stage')];
+const stageBars = stageEls.map(el => el.querySelector('i'));
+let lastStage = -1;
+
+function timeline(time){
+  const local = time % LOOP;
+  if (local < lastLocal){
+    const prev = tubes[order[cycle % order.length]];
+    cycle++;
+  }
+  lastLocal = local;
+  const tube = tubes[order[cycle % order.length]];
+  const st = tube.userData.state;
+  const home = tube.userData.home;
+
+  // stage 0: collection (0 - 5.2)
+  const approach = ease(seg(local, 0, 1.2));
+  const fillT = seg(local, 1.3, 4.8);
+  const retreat = ease(seg(local, 4.9, 5.8));
+  if (local < 1.2){ st.fill = THREE.MathUtils.lerp(st.fill, 0, .2); st.sep = THREE.MathUtils.lerp(st.sep, 0, .2); }
+  if (local >= 1.2 && local < 5) { st.fill = .02 + .78*(1 - Math.pow(1-fillT, 2.2)); st.sep = 0; }
+  holder.visible = local < 6;
+  const capTopY = home.y + H + .3;
+  holder.position.set(home.x, capTopY - .2 + (1-approach)*2.6 + retreat*2.8, home.z);
+  holder.rotation.y = tube.userData.homeRot;
+  holderBody.material.opacity = .9 * (1 - retreat) * approach;
+  lineMat.opacity = .85 * (1 - retreat) * Math.min(1, approach*1.4);
+  holderTop.material.transparent = true; holderTop.material.opacity = holderBody.material.opacity;
+  hub.visible = flange.visible = line.visible = holderBody.material.opacity > .02;
+  holderTop.visible = hub.visible;
+  const flowing = local > 1.2 && local < 4.8;
+  drops.forEach((d, k) => {
+    d.visible = flowing;
+    if (!flowing) return;
+    const u = 1 - ((local*0.55 + k/drops.length) % 1);
+    d.position.copy(lineCurve.getPointAt(u));
+  });
+
+  // stage 1: lift + centrifuge (5.6 - 9.6)
+  const lift = ease(seg(local, 5.6, 6.6));
+  const spinIn = seg(local, 6.6, 7.2), spinOut = seg(local, 8.8, 9.6);
+  const spinAmt = spinIn * (1 - spinOut);
+  const toAnalysis = ease(seg(local, 6.4, 7.2));
+  // stage 2: analysis (9.6 - 13.4) ; return 13.4 - 15
+  const back = ease(seg(local, 13.4, 14.8));
+
+  if (local >= 5.6){
+    const p = new THREE.Vector3().copy(home);
+    p.y += lift * 2.0;
+    p.lerp(new THREE.Vector3(ANALYSIS.x, ANALYSIS.y + .2, ANALYSIS.z), toAnalysis);
+    // centrifuge orbit
+    const spinPhase = (local - 6.6);
+    const ang = spinPhase * (6 + 22*spinAmt) * spinAmt;
+    const orbit = .62 * spinAmt;
+    p.x += Math.cos(ang) * orbit; p.z += Math.sin(ang) * orbit;
+    tube.rotation.z = -Math.cos(ang) * .42 * spinAmt;
+    tube.rotation.x = Math.sin(ang) * .42 * spinAmt;
+    tube.rotation.y = tube.userData.homeRot + local*.25*(1-back);
+    if (local > 7.4) st.sep = Math.max(st.sep, ease(seg(local, 7.4, 9.4)));
+    // return home
+    p.lerp(new THREE.Vector3(home.x, home.y + (1 - back) * 2.0 * (back < 1 ? 1 : 0), home.z), back);
+    if (local >= 14.8) p.copy(home);
+    tube.position.copy(p);
+    if (back > 0) { tube.rotation.y = THREE.MathUtils.lerp(tube.rotation.y, tube.userData.homeRot, back); tube.rotation.x *= 1-back; tube.rotation.z *= 1-back; }
+  } else {
+    tube.position.copy(home); tube.rotation.set(0, tube.userData.homeRot, 0);
+  }
+  halo.position.set(ANALYSIS.x, ANALYSIS.y + 1.3, ANALYSIS.z);
+  halo2.position.copy(halo.position); halo2.position.y -= .3;
+  halo.material.opacity = .55 * spinAmt; halo2.material.opacity = .3 * spinAmt;
+  halo.rotation.z = local * 4; halo2.rotation.z = -local * 3;
+
+  // scanner
+  const scanIn = seg(local, 9.6, 10.1), scanOut = seg(local, 12.9, 13.4);
+  const scanVis = scanIn * (1 - scanOut);
+  scanner.visible = scanVis > .01;
+  if (scanner.visible){
+    const sweep = (Math.sin((local - 9.6) * 1.9 - Math.PI/2) + 1) / 2;
+    scanner.position.set(tube.position.x, tube.position.y + .35 + sweep * (H - .8), tube.position.z);
+    scanRing.material.emissiveIntensity = 2.2 * scanVis;
+    scanDisc.material.opacity = .35 * scanVis;
+    scanLight.intensity = 3.5 * scanVis;
+    scanner.scale.setScalar(.85 + .15*outExpo(scanIn));
+  }
+
+  // UI stage sync
+  const stage = local < 5.6 ? 0 : local < 9.6 ? 1 : 2;
+  const prog = stage === 0 ? local/5.6 : stage === 1 ? (local-5.6)/4 : Math.min(1,(local-9.6)/3.8);
+  if (stage !== lastStage){ stageEls.forEach((el,k) => el.classList.toggle('on', k === stage)); lastStage = stage; }
+  stageBars.forEach((b,k) => b.style.setProperty('--p', (k < stage ? 100 : k === stage ? prog*100 : 0) + '%'));
+
+  tubes.forEach(applyLiquid);
+}
+
+/* ---------- layout + interaction ---------- */
+let mobile = false;
+function resize(){
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  mobile = w < 720;
+  if (mobile){ camera.fov = 44; world.position.set(.15, 2.3, 0); world.scale.setScalar(.56); }
+  else if (w < 1100){ camera.fov = 34; world.position.set(1.2, -.4, 0); world.scale.setScalar(.82); }
+  else { camera.fov = 30; world.position.set(1.9, -.75, 0); world.scale.setScalar(1); }
+  camera.updateProjectionMatrix();
+  camera.lookAt(0, 1.2, 0);
+}
+addEventListener('resize', resize); resize();
+
+const pointer = { x:0, y:0, tx:0, ty:0 };
+addEventListener('pointermove', e => { pointer.tx = (e.clientX/innerWidth - .5); pointer.ty = (e.clientY/innerHeight - .5); }, {passive:true});
+
+let visible = true, running = true;
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
+document.addEventListener('visibilitychange', () => { running = !document.hidden; });
+
+const clock = new THREE.Clock();
+let t = 0;
+function frame(dt){
+  t += dt;
+  pointer.x += (pointer.tx - pointer.x) * .05; pointer.y += (pointer.ty - pointer.y) * .05;
+  rig.rotation.y = -.28 + pointer.x * .25 + Math.sin(t*.15)*.04;
+  rig.rotation.x = pointer.y * .06;
+  timeline(t);
+  updateCells(dt, t);
+  renderer.render(scene, camera);
+}
+window.__scene = { frame, setTime(v){ t = v - 0.016; lastLocal = 0; frame(0.016); } };
+
+if (reduce){
+  t = 10.6; timeline(t); updateCells(0, t); renderer.render(scene, camera);
+  addEventListener('resize', () => renderer.render(scene, camera));
+} else {
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), 1/30);
+    if (!visible || !running || window.__paused) return;
+    frame(dt);
+  });
+}
+</script>
+</body>
+</html>
